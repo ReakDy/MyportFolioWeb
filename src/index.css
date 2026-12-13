@@ -1,0 +1,14 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;@apply bg-slate-50 text-slate-800 antialiased}
+.dark body{@apply bg-[#070b18] text-slate-200}
+.glass{@apply rounded-2xl border border-slate-200 bg-white/70 backdrop-blur-xl shadow-lg}
+.dark .glass{@apply border-white/10 bg-white/5}
+.grad-text{@apply bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 bg-clip-text text-transparent}
+.section{@apply mx-auto max-w-6xl px-5 py-24}
+.bg-orbs::before,.bg-orbs::after{content:"";position:absolute;border-radius:9999px;filter:blur(90px);opacity:.35;animation:float 9s ease-in-out infinite}
+.bg-orbs::before{width:380px;height:380px;background:#06b6d4;top:-80px;left:-80px}
+.bg-orbs::after{width:420px;height:420px;background:#7c3aed;bottom:-100px;right:-80px;animation-delay:-4s}
+@keyframes float{50%{transform:translate(30px,40px)}}
+.cursor::after{content:"|";margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
