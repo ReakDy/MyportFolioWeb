@@ -1,6 +1,6 @@
 # SRD Portfolio
-1. In `srd-server/server`, copy `.env.example` to `.env`, configure the database, Telegram bot, and admin login values, then run `npm install` and `npm run dev`.
-2. In `srd-portfolio1/srd`, run `npm install` then `npm run dev`. The Vite dev server proxies `/api` requests to the server on port 5000.
+1. In `server/`, copy `.env.example` to `.env`, configure the database, Telegram bot, and admin login values, then run `npm install` and `npm run dev`.
+2. From the repository root, run `npm install` then `npm run dev`. The Vite dev server proxies `/api` requests to the server on port 5000.
 3. Put your photo at `public/profile.jpg` (hover effect is in `src/sections/Hero.jsx`) and your CV at `public/cv.pdf`.
 4. Edit `src/data/*` for projects, skills, social links and email.
 
