@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Reveal from '../components/Reveal'
 import Button from '../components/Button'
+import AutoScrollMarquee from '../components/AutoScrollMarquee'
 import { socials, EMAIL } from '../data/socialLinks'
 
 const init = { name: '', email: '', subject: '', message: '' }
@@ -48,6 +49,7 @@ export default function Contact() {
   return (
     <section id="contact" className="section">
       <Reveal><h2 className="mb-10 text-3xl font-extrabold sm:text-4xl">Get In <span className="grad-text">Touch</span></h2></Reveal>
+      <AutoScrollMarquee items={['Email', ...socials.map(({ name }) => name)]} label="Contact channels" className="mb-8" />
       <div className="grid gap-8 md:grid-cols-5">
         <Reveal className="md:col-span-2"><div className="glass h-full p-6">
           <p className="opacity-80">Have a project in mind? Let's talk.</p>

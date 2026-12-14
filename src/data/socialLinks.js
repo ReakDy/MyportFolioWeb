@@ -5,4 +5,4 @@ export const socials = [
   { name: 'Facebook', url: 'https://facebook.com/', icon: FaFacebook },
   { name: 'Telegram', url: 'https://t.me/', icon: FaTelegram },
 ]
-export const EMAIL = 'your.email@example.com'
+export const EMAIL = 'bongreak017@gmail.com'
