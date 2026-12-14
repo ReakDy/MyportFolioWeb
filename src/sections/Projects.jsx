@@ -11,7 +11,8 @@ import studentManagementImage from '../assets/student-management-system.png'
 import trustRepairUxUiImage from '../assets/trust-repair-ux-ui.png'
 import srdStoreImage from '../assets/srd-store-ecommerce.png'
 
-const API_URL = 'http://localhost:5000/api/projects'
+const API_BASE_URL = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '')
+const API_URL = `${API_BASE_URL}/api/projects`
 
 export default function Projects() {
   const [projects, setProjects] = useState([])

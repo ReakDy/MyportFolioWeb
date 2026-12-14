@@ -5,7 +5,11 @@ import pool from './db.js'
 import adminRouter from './admin.js'
 
 const app = express()
-app.use(cors({ origin: 'http://localhost:5173' })) // Vite dev server
+const frontendOrigins = (process.env.FRONTEND_ORIGINS || 'http://localhost:5173')
+  .split(',')
+  .map(origin => origin.trim())
+  .filter(Boolean)
+app.use(cors({ origin: frontendOrigins }))
 app.use(express.json())
 app.use('/api/admin', adminRouter)
 

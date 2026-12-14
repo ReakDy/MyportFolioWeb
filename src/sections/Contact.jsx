@@ -5,6 +5,9 @@ import AutoScrollMarquee from '../components/AutoScrollMarquee'
 import { socials, EMAIL } from '../data/socialLinks'
 
 const init = { name: '', email: '', subject: '', message: '' }
+const API_BASE_URL = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '')
+const CONTACT_API_URL = API_BASE_URL ? `${API_BASE_URL}/api/contact` : '/api/contact'
+
 export default function Contact() {
   const [v, setV] = useState(init), [err, setErr] = useState({}), [status, setStatus] = useState(''), [sending, setSending] = useState(false)
   const validate = () => {
@@ -20,18 +23,21 @@ export default function Contact() {
     if (sending || !validate()) return
     setSending(true); setStatus('Sending...')
     try {
-      const r = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(v) })
+      if (import.meta.env.PROD && !API_BASE_URL) {
+        throw new Error('The contact service is not configured yet. Please email me directly.')
+      }
+      const r = await fetch(CONTACT_API_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(v) })
       const result = await r.json().catch(() => null)
       if (!r.ok) {
-        const error = result?.error || (r.status >= 500
-          ? 'Contact API is unavailable. Start the server on port 5000 and try again.'
-          : 'Your message could not be sent. Please try again or email me directly.')
+        const error = result?.error || 'Contact service is unavailable. Please try again later or email me directly.'
         throw new Error(error)
       }
       if (!result?.ok) throw new Error('The server returned an unexpected response. Please email me directly.')
       setStatus('Message sent. Thank you!'); setV(init)
     } catch (error) {
-      setStatus(error instanceof Error ? error.message : 'Your message was not sent. Please try again or email me directly.')
+      setStatus(error instanceof TypeError
+        ? 'Unable to reach the contact service. Please email me directly.'
+        : error instanceof Error ? error.message : 'Your message was not sent. Please try again or email me directly.')
     }
     finally { setSending(false) }
   }
